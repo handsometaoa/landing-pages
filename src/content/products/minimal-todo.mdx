@@ -1,12 +1,13 @@
 ---
 name: 极简待办
 tagline: 贴在屏幕边缘的待办条
-description: 极简待办是一条停靠在屏幕边缘的透明贴边条，点击展开即可记录待办、设置到期时间，到点自动弹窗提醒。数据保存在本地，开源的 Windows 桌面客户端。
+description: 极简待办是一条停靠在屏幕边缘的透明贴边条，点击展开即可记录待办、设置到期时间，到点自动弹窗提醒。数据保存在本地，开源的 Windows / macOS 桌面客户端。
 status: live
 order: 2
-version: 1.0.8
+version: 1.0.9
 platform:
     - Windows
+    - macOS
 theme:
     accent: '#4d8dff'
     surface: dark
@@ -20,7 +21,7 @@ sections:
       headline: 把待办贴在屏幕边上
       sub: 一条透明的贴边条常驻屏幕边缘，点击展开记录，到点自动提醒，其余时间不占一寸桌面。
       primaryCta:
-          label: 下载 Windows 版
+          label: 下载最新版本
           href: https://github.com/handsometaoa/minimal-todo/releases/latest
           external: true
       secondaryCta:
@@ -79,6 +80,8 @@ sections:
                   value: 左右两缘，多显示器
           - heading: 系统集成
             items:
+                - label: 平台
+                  value: Windows / macOS（Apple Silicon）
                 - label: 系统托盘
                   value: 显隐与菜单
                 - label: 开机自启
@@ -92,7 +95,7 @@ sections:
           - q: 免费吗？
             a: 个人使用完全免费，源码开放。商用（出售、捆绑、集成到商业产品）需要事先通过邮件取得作者授权。
           - q: 支持 macOS 吗？
-            a: 暂不支持。当前主要支持并验证 Windows 平台，macOS 支持计划在后续版本恢复。
+            a: 支持。v1.0.9 起提供 macOS（Apple Silicon，M 系列芯片）DMG 安装包，Windows 仍提供 NSIS 安装包。安装包未签名，首次打开如被拦截，在系统设置 → 隐私与安全性里选择「仍要打开」即可。
           - q: 数据存在哪里？会丢失吗？
             a: 待办保存在本地 SQLite 数据库中，不上传服务器。可以在设置里用 JSON 导入导出做备份，重装系统前导出一次即可。
           - q: 会不会重复提醒？
@@ -104,7 +107,7 @@ sections:
       title: 现在就把它贴到屏幕上
       sub: 开源软件，个人使用完全免费。
       primaryCta:
-          label: 下载 Windows 安装包
+          label: 下载最新版本
           href: https://github.com/handsometaoa/minimal-todo/releases/latest
           external: true
       secondaryCta:
@@ -112,7 +115,8 @@ sections:
           href: https://github.com/handsometaoa/minimal-todo
           external: true
       notes:
-          - 当前版本 1.0.8，仅支持 Windows，macOS 在计划中。
+          - 当前版本 1.0.9，支持 Windows（NSIS 安装包）与 macOS（Apple Silicon DMG）。
+          - 安装包未签名：Windows 可能提示 SmartScreen，macOS 首次打开需在系统设置中放行。
           - 安装包附带 SHA256SUMS 校验码，下载后可自行校验完整性。
           - 商用需事先取得作者授权，详见仓库 LICENSE。
 ---

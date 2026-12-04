@@ -52,7 +52,10 @@ const { title, sub, primaryCta, secondaryCta, notes } = section;
                                     : {})}
                                 class="inline-flex h-12 items-center gap-2 rounded-full border border-line px-7 text-base text-zinc-200 transition hover:border-white/20 hover:bg-white/5 active:scale-[0.98]"
                             >
-                                <i class="ph ph-github-logo text-lg" aria-hidden="true" />
+                                <i
+                                    class={`ph ph-${secondaryCta.icon ?? 'github-logo'} text-lg`}
+                                    aria-hidden="true"
+                                />
                                 {secondaryCta.label}
                             </a>
                         )
