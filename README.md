@@ -1,13 +1,74 @@
-# LandingPageWeb
+<div align="center">
 
-产品落地页集合站：一个站点收录多个产品的落地页，首页是产品列表，每个产品一个独立落地页（`/p/<slug>/`）。
+  <img src="public/favicon.svg" alt="LandingPageWeb 图标" width="96" />
 
-技术栈：Astro 5 + Tailwind CSS 4 + MDX 内容集合，构建产物为纯静态页面（默认零 JS，仅一小段滚动显现脚本）。
+  <h1>LandingPageWeb</h1>
 
-## 常用命令
+  <p>产品落地页集合站：一个站点收录多个产品，每个产品一个独立落地页。</p>
+
+  <p>
+    <a href="https://handsometaoa.github.io/landing-pages/"><img src="https://img.shields.io/badge/demo-landing--pages-2f6ff5" alt="在线预览" /></a>
+    <img src="https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white" alt="Astro 5" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+    <img src="https://img.shields.io/badge/deploy-GitHub_Pages-222?logo=github&logoColor=white" alt="GitHub Pages" />
+  </p>
+
+  <p>
+    <a href="https://handsometaoa.github.io/landing-pages/">在线预览</a> ·
+    <a href="#当前收录">当前收录</a> ·
+    <a href="#本地开发">本地开发</a> ·
+    <a href="#新增一个产品">新增产品</a> ·
+    <a href="#视觉系统">视觉系统</a> ·
+    <a href="#部署">部署</a>
+  </p>
+
+</div>
+
+首页是产品列表，每个产品一个独立落地页（`/p/<slug>/`）。技术栈：Astro 5 + Tailwind CSS 4 + MDX 内容集合；构建产物为纯静态页面，没有前端框架运行时，只有主题切换与滚动显现等少量轻量脚本。
+
+线上地址：<https://handsometaoa.github.io/landing-pages/>
+
+## 当前收录
+
+| 产品 | 简介 | 平台 |
+| --- | --- | --- |
+| [极简历](https://handsometaoa.github.io/landing-pages/p/minimal-resume/) | 本地优先的多简历工作台 | Web |
+| [极简待办](https://handsometaoa.github.io/landing-pages/p/minimal-todo/) | 贴在屏幕边缘的待办条 | Windows / macOS |
+| [极简待办TODO](https://handsometaoa.github.io/landing-pages/p/minimal-todo-utool/) | 住进 uTools 的极简待办插件 | uTools |
+| [AquaMark](https://handsometaoa.github.io/landing-pages/p/aquamark/) | 域名动态网页水印 | Chrome / Edge |
+| [HeaderKeeper](https://handsometaoa.github.io/landing-pages/p/headerkeeper/) | 泳道 Header 注入助手 | Chrome / Edge |
+| [PDF 打印排版工作台](https://handsometaoa.github.io/landing-pages/p/pdf-print-studio/) | 浏览器本地 PDF 排版打印工具 | Web |
+| [Skills Manager](https://handsometaoa.github.io/landing-pages/p/skills-manager/) | 多工具 Skill 集中管理台 | Windows / macOS |
+| [TokenMonitor](https://handsometaoa.github.io/landing-pages/p/tokenmonitor/) | 悬浮球盯余量，本地网关管路由 | Windows / macOS |
+
+> 顺序、版本、平台与上线状态以 `src/content/products/*.mdx` 为准；只有 `status: live` 的产品会出现在站点上。
+
+## 技术栈与结构
+
+- Astro 5 静态构建，`@astrojs/sitemap` 生成 sitemap，`@astrojs/mdx` 渲染产品内容。
+- Tailwind CSS 4 通过 `@tailwindcss/vite` 接入，设计 token 集中在 `src/styles/global.css` 的 `@theme`。
+- 字体与图标全部自托管（Fontsource + Phosphor），不依赖外部 CDN。
+
+```text
+src/
+├── assets/products/<slug>/    # 页面内素材，构建期由 Astro 优化为 webp
+├── components/
+│   ├── sections/              # hero / showcase / features / details / faq / download
+│   ├── ProductCard.astro      # 首页大卡片与紧凑列表
+│   └── SiteNav.astro          # 站点导航与主题切换
+├── content/products/*.mdx     # 每个产品一份内容文件
+├── layouts/BaseLayout.astro   # head、SEO、主题与滚动显现
+├── lib/                       # 站点配置、产品查询与图片注册
+├── pages/index.astro          # 首页产品列表
+└── pages/p/[slug].astro       # 产品页路由
+public/
+└── products/<slug>/           # og:image 等原样发布的资源
+```
+
+## 本地开发
 
 ```bash
-npm install        # 安装依赖
+npm install        # 安装依赖（Node.js 20+）
 npm run dev        # 本地开发 http://localhost:4321
 npm run build      # 构建到 dist/
 npm run preview    # 预览构建产物
@@ -20,12 +81,13 @@ npm run preview    # 预览构建产物
    - `public/products/<slug>/`：og:image 用图（不经压缩管线，建议 512px 以内）。
 2. **新建内容文件** `src/content/products/<slug>.mdx`，参照 `minimal-todo.mdx` 填写 frontmatter：
    - 基本信息：`name` / `tagline` / `description` / `version` / `platform` / `links`（download、repo）
-   - `status`：`draft` 的产品不参与构建；上线改为 `live`
+   - `status`：只有 `live` 会参与构建与展示；`draft` / `archived` 不上线
    - `order`：首页排序，小的在前
    - `featured`：`true` 进首页「主要项目」大卡片；否则进「更多项目」紧凑列表
    - `cover`：大卡片右侧封面图（建议横版截图）；缺省时回落到 hero 区块的 `image`
+   - `icon` / `ogImage` / `navCtaLabel`：可选，分别控制站点图标、分享图与顶部 CTA 文案
    - `sections`：有序区块列表，`type` 决定用哪个组件渲染
-3. `npm run dev` 查看效果，首页卡片自动出现，落地页路由 `/p/<slug>/` 自动生成。
+3. `npm run dev` 查看效果，首页卡片自动出现，落地页路由 `/p/<slug>/` 自动生成；提交前跑一次 `npm run build` 校验 schema 与素材。
 
 **验收标准：新增产品不改动任何路由和组件代码，只新增内容文件与素材。**
 
@@ -40,7 +102,7 @@ npm run preview    # 预览构建产物
 | `faq` | 折叠问答 | `Faq.astro` |
 | `download` | 底部转化区：CTA + 注意事项 | `DownloadCta.astro` |
 
-字段的完整约束见 `src/content.config.ts`（Zod schema，填错字段会在构建时报错并提示）。
+字段的完整约束见 `src/content.config.ts`（Zod schema，填错字段会在构建时报错并提示）；素材图缺失也会在构建时直接报错，避免线上静默裂图。
 
 ### 新增一种区块类型
 
@@ -51,7 +113,14 @@ npm run preview    # 预览构建产物
 ## 站点配置
 
 - 站点名、口号、描述、GitHub 链接：`src/lib/site.ts`
-- 正式域名：`astro.config.mjs` 的 `site`（当前为 `https://handsometaoa.github.io`，影响 sitemap / canonical / og:url）与 `public/robots.txt`
+- 站点域名与 base 路径：`astro.config.mjs` 的 `site` 与 `base`（当前为 `https://handsometaoa.github.io` + `/landing-pages`，影响 canonical / sitemap / og:url）
+- sitemap 地址：`public/robots.txt`
+
+## 部署
+
+- 推送到 `main` 自动触发 `.github/workflows/deploy.yml`：`withastro/action` 完成安装、构建并发布到 GitHub Pages，无需本地构建后上传。
+- 站内绝对路径统一通过 `src/lib/site.ts` 的 `withBase()` 生成，换域名或换 base 时不需要逐个改组件。
+- 绑定自定义域名时：把 `site` 改成真实域名、删除 `base`，同步更新 `public/robots.txt`；`BASE_URL` 会自动读取构建时的 base。
 
 ## 视觉系统
 
