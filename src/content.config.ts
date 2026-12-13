@@ -50,6 +50,10 @@ const products = defineCollection({
             .default({}),
         /** 产品图标文件名，位于 src/assets/products/<slug>/ 下 */
         icon: z.string().optional(),
+        /** 首页大卡片的封面图文件名；缺省时回落到 hero 区块的截图 */
+        cover: z.string().optional(),
+        /** 是否作为首页「主要项目」大卡片展示；false 时进入「更多项目」列表 */
+        featured: z.boolean().default(false),
         /** og:image 文件名，位于 public/products/<slug>/ 下 */
         ogImage: z.string().optional(),
         /** 顶部导航 CTA 文案，默认「下载」（Web 应用可改为「在线使用」等） */

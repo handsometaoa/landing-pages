@@ -1,27 +1,83 @@
 @import 'tailwindcss';
 
 @theme {
-    /* 品牌蓝：来自极简待办的应用图标 */
-    --color-accent: #4d8dff;
-    --color-accent-strong: #2f6ff5;
-    --color-accent-deep: #1d4ed8;
+    /* 深色编辑风：基底、容器与分隔线 */
+    --color-canvas: #121316;
+    --color-surface: #1a1b1e;
+    --color-elevated: #1e2023;
+    --color-raised: #292a2d;
+    --color-line: #2a2c31;
+    --color-outline: #44474e;
 
-    /* 深色表面体系（页面统一深色，不做区块级反转） */
-    --color-surface-0: #0a0a0c;
-    --color-surface-1: #121216;
-    --color-surface-2: #1a1a20;
-    --color-line: rgb(255 255 255 / 0.08);
+    /* 文字层级 */
+    --color-body: #e3e2e6;
+    --color-muted: #c4c6cf;
+    --color-faint: #8e9099;
+
+    /* 主操作色：浅蓝底 + 深色字，克制、低饱和 */
+    --color-accent: #a9c7ff;
+    --color-accent-ink: #0b1d36;
+
+    /* 产品页黑场 / 浅色反相段落 */
+    --color-hero: #090a0c;
+    --color-hero-sheen: rgb(255 255 255 / 0.05);
+    --color-showcase: #ececee;
+    --color-showcase-ink: #0c0c0e;
+    --color-showcase-muted: #55575f;
+    --color-showcase-frame: #ffffff;
+    --color-showcase-line: rgb(0 0 0 / 0.1);
+    /* 首页卡片封面底部的压暗层 */
+    --color-veil: rgb(18 19 22 / 0.2);
 
     --font-sans:
-        'Segoe UI Variable Display', 'Segoe UI', -apple-system, 'SF Pro Text',
-        'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI',
-        'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-    --font-mono: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+        'Manrope Variable', 'Noto Sans SC Variable', -apple-system, BlinkMacSystemFont,
+        'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI',
+        'Microsoft YaHei', sans-serif;
+    --font-display:
+        'Manrope Variable', 'Noto Serif SC Variable', 'Songti SC', 'STSong', 'SimSun', serif;
+    --font-mono:
+        'JetBrains Mono Variable', 'SFMono-Regular', ui-monospace, 'Cascadia Code', Consolas,
+        monospace;
+}
+
+:root {
+    /* 产品页会以内联变量覆盖；首页卡片按卡设置 */
+    --product-accent: var(--color-accent);
+}
+
+/* 浅色模式：暖白画布 + 白色容器；Showcase 反相为深色段落，保留黑白节奏 */
+[data-theme='light'] {
+    --color-canvas: #f3f3f5;
+    --color-surface: #ffffff;
+    --color-elevated: #f7f7f9;
+    --color-raised: #e8e8ed;
+    --color-line: #e3e3e8;
+    --color-outline: #c9cad1;
+
+    --color-body: #151517;
+    --color-muted: #55575f;
+    --color-faint: #6b6d75;
+
+    --color-accent: #2364e8;
+    --color-accent-ink: #ffffff;
+
+    --color-hero: #ededf0;
+    --color-hero-sheen: rgb(0 0 0 / 0.035);
+    --color-showcase: #111216;
+    --color-showcase-ink: #f4f4f6;
+    --color-showcase-muted: #a9abb4;
+    --color-showcase-frame: #17181c;
+    --color-showcase-line: rgb(255 255 255 / 0.12);
+    --color-veil: transparent;
 }
 
 html {
     color-scheme: dark;
     scroll-behavior: smooth;
+}
+
+html[data-theme='light'] {
+    color-scheme: light;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -31,28 +87,113 @@ html {
 }
 
 body {
-    background-color: var(--color-surface-0);
-    color: #e4e4e7;
+    background-color: var(--color-canvas);
+    color: var(--color-body);
     font-family: var(--font-sans);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
 }
 
 ::selection {
-    background-color: rgb(77 141 255 / 0.35);
-    color: #fff;
+    background-color: rgb(169 199 255 / 0.28);
+    color: var(--color-body);
 }
 
 :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
     border-radius: 4px;
+}
+
+/* 标题：拉丁字母走 Manrope，中文回落到 Noto Serif SC */
+.display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+/* 产品页标题：无衬线、收紧字距，更接近系统级产品发布页 */
+.display-app {
+    font-family: var(--font-sans);
+    font-weight: 660;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+/* 眉题：等宽、小号、拉开字距 */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+    color: var(--color-muted);
+}
+
+/* 按钮体系：胶囊按钮 */
+.btn-primary,
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.2s,
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+.btn-ghost {
+    border: 1px solid var(--color-outline);
+    color: var(--color-body);
+    background-color: transparent;
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-elevated);
+    border-color: #5a5e67;
+    transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-ghost:active {
+    transform: translateY(0) scale(0.99);
 }
 
 /* 滚动进入视口后的显现动画（配合 layout 中的 IntersectionObserver） */
 [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
     transition:
         opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
         transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -72,11 +213,11 @@ body {
     }
 }
 
-/* 首屏加载入场（不打等待观察器） */
+/* 首屏加载入场（不等待观察器） */
 @keyframes rise-in {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;

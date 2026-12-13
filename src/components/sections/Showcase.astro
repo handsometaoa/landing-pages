@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '../SectionHeading.astro';
 import { productImage } from '../../lib/products';
 
 type Product = CollectionEntry<'products'>;
@@ -16,22 +17,24 @@ const { section, product } = Astro.props;
 const { title, caption, image, alt } = section;
 ---
 
-<section id="showcase" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="max-w-[52ch]" data-reveal>
-            <h2 class="text-3xl font-bold tracking-tight text-white md:text-4xl">
-                {title}
-            </h2>
-            {caption && <p class="mt-4 leading-relaxed text-zinc-400">{caption}</p>}
-        </div>
-        <figure class="mt-10" data-reveal>
-            <div class="rounded-2xl border border-line bg-surface-1 p-2 shadow-2xl shadow-black/40">
+<section id="showcase" class="scroll-mt-24 bg-showcase py-20 text-showcase-ink md:py-28">
+    <div class="mx-auto max-w-[1224px] px-5 sm:px-8">
+        <SectionHeading
+            eyebrow="界面预览"
+            title={title}
+            caption={caption}
+            align="center"
+            tone="contrast"
+        />
+
+        <figure class="mt-12 md:mt-16" data-reveal>
+            <div class="rounded-[24px] border border-showcase-line bg-showcase-frame p-2 shadow-[0_50px_140px_-40px_rgba(0,0,0,0.4)]">
                 <Image
                     src={productImage(product.id, image)}
                     alt={alt ?? title}
                     widths={[640, 960, 1280, 1920]}
-                    sizes="(min-width: 1152px) 1088px, 100vw"
-                    class="h-auto w-full rounded-xl"
+                    sizes="(min-width: 1200px) 1160px, 100vw"
+                    class="h-auto w-full rounded-[16px]"
                     loading="lazy"
                 />
             </div>

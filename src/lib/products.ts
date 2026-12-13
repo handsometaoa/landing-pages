@@ -25,6 +25,20 @@ export function productImage(slug: string, name: string): ImageMetadata {
     return img;
 }
 
+export interface ProductGalleryItem {
+    name: string;
+    image: ImageMetadata;
+}
+
+/** 取某个产品目录下的全部素材图（含图标），按文件名排序，供首屏拼贴自动挑选 */
+export function productGallery(slug: string): ProductGalleryItem[] {
+    const prefix = `${slug.toLowerCase()}/`;
+    return [...imageMap.entries()]
+        .filter(([key]) => key.startsWith(prefix))
+        .map(([key, image]) => ({ name: key.slice(prefix.length), image }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** 上线状态的产品，按 order 升序 */
 export async function getLiveProducts(): Promise<CollectionEntry<'products'>[]> {
     const all = await getCollection('products');

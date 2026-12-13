@@ -13,8 +13,8 @@ export function withBase(path: string): string {
 
 export const site = {
     name: 'handsometaoa',
-    tagline: '独立开发的小工具，落地页都收在这里',
+    tagline: '顺手做的小工具，都收在这里。',
     description:
-        'handsometaoa 的产品集合：独立开发的桌面与效率工具，每个产品一个落地页，集中收录与更新。',
+        '从待办、简历到 Skill 管理与 AI 路由，每个产品一个落地页，持续更新。',
     github: 'https://github.com/handsometaoa',
 } as const;

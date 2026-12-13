@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '../SectionHeading.astro';
 
 type Product = CollectionEntry<'products'>;
 type Section = NonNullable<Product['data']['sections'][number]>;
@@ -11,46 +12,68 @@ interface Props {
 
 const { section } = Astro.props;
 const { title, items } = section;
-
-// Bento 节奏：6 格按 4+2 / 2+4 / 3+3 的跨度交替，超出时循环
-const spans = [
-    'lg:col-span-4',
-    'lg:col-span-2',
-    'lg:col-span-2',
-    'lg:col-span-4',
-    'lg:col-span-3',
-    'lg:col-span-3',
-];
 ---
 
-<section id="features" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-            class="max-w-[52ch] text-3xl font-bold tracking-tight text-white md:text-4xl"
-            data-reveal
-        >
-            {title}
-        </h2>
-        <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+<section id="features" class="scroll-mt-24 py-20 md:py-28">
+    <div class="mx-auto max-w-[1224px] px-5 sm:px-8">
+        <SectionHeading eyebrow="功能" title={title} />
+
+        <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {
                 items.map((item, i) => (
-                    <div
-                        class={`rounded-2xl border border-line p-6 md:p-7 ${
-                            item.tint
-                                ? 'border-accent/20 bg-gradient-to-br from-accent/12 via-surface-1 to-surface-1'
-                                : 'bg-surface-1'
-                        } ${spans[i % spans.length]}`}
+                    <article
+                        class={`feature-card group rounded-[22px] p-7 md:p-8 ${
+                            item.tint ? 'is-tint' : ''
+                        }`}
                         data-reveal
                         style={`--reveal-delay: ${(i % 3) * 70}ms`}
                     >
-                        <div class="inline-flex size-11 items-center justify-center rounded-xl bg-accent/12 text-accent">
-                            <i class={`ph ph-${item.icon} text-2xl`} aria-hidden="true" />
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="feature-icon inline-flex size-12 items-center justify-center rounded-[14px]">
+                                <i class={`ph ph-${item.icon} text-[24px]`} aria-hidden="true" />
+                            </div>
+                            <span class="font-mono text-[10px] tracking-[0.08em] text-faint">
+                                {String(i + 1).padStart(2, '0')}
+                            </span>
                         </div>
-                        <h3 class="mt-5 text-lg font-semibold text-white">{item.title}</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-zinc-400">{item.desc}</p>
-                    </div>
+                        <h3 class="mt-6 text-[18px] font-semibold tracking-[-0.01em] text-body">
+                            {item.title}
+                        </h3>
+                        <p class="mt-2.5 text-[14px] leading-[1.75] text-muted">{item.desc}</p>
+                    </article>
                 ))
             }
         </div>
     </div>
 </section>
+
+<style>
+    .feature-card {
+        border: 1px solid var(--color-line);
+        background-color: var(--color-surface);
+        transition:
+            transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.3s,
+            border-color 0.3s;
+    }
+
+    .feature-card:hover {
+        background-color: var(--color-elevated);
+        border-color: var(--color-outline);
+        transform: translateY(-3px);
+    }
+
+    .feature-card.is-tint {
+        background-color: color-mix(in srgb, var(--product-accent) 13%, var(--color-surface));
+        border-color: color-mix(in srgb, var(--product-accent) 22%, transparent);
+    }
+
+    .feature-card.is-tint:hover {
+        background-color: color-mix(in srgb, var(--product-accent) 17%, var(--color-surface));
+    }
+
+    .feature-icon {
+        background-color: color-mix(in srgb, var(--product-accent) 16%, transparent);
+        color: color-mix(in srgb, var(--product-accent) 70%, var(--color-body) 30%);
+    }
+</style>
