@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import SectionHeading from '../SectionHeading.astro';
 
 type Product = CollectionEntry<'products'>;
 type Section = NonNullable<Product['data']['sections'][number]>;
@@ -14,29 +15,26 @@ const { title, groups } = section;
 ---
 
 <section id="details" class="scroll-mt-24 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-            class="max-w-[52ch] text-3xl font-bold tracking-tight text-white md:text-4xl"
-            data-reveal
-        >
-            {title}
-        </h2>
-        <div class="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
+    <div class="mx-auto max-w-[1224px] px-5 sm:px-8">
+        <SectionHeading eyebrow="细节" title={title} />
+
+        <div class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
             {
                 groups.map((group, i) => (
                     <div data-reveal style={`--reveal-delay: ${i * 80}ms`}>
-                        <h3 class="text-sm font-semibold tracking-wide text-accent">
+                        <h3 class="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-muted">
+                            <span
+                                class="size-1.5 rounded-full"
+                                style="background: var(--product-accent)"
+                                aria-hidden="true"
+                            />
                             {group.heading}
                         </h3>
-                        <dl class="mt-3">
+                        <dl class="mt-4">
                             {group.items.map((item) => (
-                                <div class="flex items-baseline justify-between gap-4 border-t border-line py-3">
-                                    <dt class="shrink-0 text-sm text-zinc-500">
-                                        {item.label}
-                                    </dt>
-                                    <dd class="text-right text-sm text-zinc-200">
-                                        {item.value}
-                                    </dd>
+                                <div class="flex items-baseline justify-between gap-4 border-t border-line py-3.5">
+                                    <dt class="shrink-0 text-[13px] text-faint">{item.label}</dt>
+                                    <dd class="text-right text-[13px] text-body">{item.value}</dd>
                                 </div>
                             ))}
                         </dl>

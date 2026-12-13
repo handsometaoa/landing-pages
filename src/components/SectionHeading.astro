@@ -1,0 +1,48 @@
+---
+interface Props {
+    /** 等宽眉题，如「功能」「界面预览」 */
+    eyebrow?: string;
+    title: string;
+    caption?: string;
+    align?: 'left' | 'center';
+    /** contrast：用于 Showcase 这类与页面基底反相的区块 */
+    tone?: 'default' | 'contrast';
+}
+
+const { eyebrow, title, caption, align = 'left', tone = 'default' } = Astro.props;
+const isContrast = tone === 'contrast';
+---
+
+<div class={align === 'center' ? 'text-center' : ''} data-reveal>
+    {
+        eyebrow && (
+            <p
+                class={
+                    isContrast
+                        ? 'font-mono text-[11px] font-medium leading-[1.8] tracking-[0.12em] text-showcase-muted'
+                        : 'eyebrow'
+                }
+            >
+                {eyebrow}
+            </p>
+        )
+    }
+    <h2
+        class={`display-app mt-3 text-[clamp(32px,4vw,52px)] ${
+            isContrast ? 'text-showcase-ink' : 'text-body'
+        }`}
+    >
+        {title}
+    </h2>
+    {
+        caption && (
+            <p
+                class={`mt-4 text-[15px] leading-[1.85] ${
+                    isContrast ? 'text-showcase-muted' : 'text-muted'
+                } ${align === 'center' ? 'mx-auto max-w-[56ch]' : 'max-w-[58ch]'}`}
+            >
+                {caption}
+            </p>
+        )
+    }
+</div>

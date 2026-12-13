@@ -6,13 +6,14 @@ import { withBase } from '../lib/site';
 
 <BaseLayout title="页面不存在" description="访问的页面不存在" pathname="/404">
     <SiteNav mode="site" />
-    <main class="mx-auto flex max-w-6xl flex-col items-start px-4 py-32 sm:px-6">
-        <h1 class="text-4xl font-bold tracking-tight text-white md:text-5xl">404</h1>
-        <p class="mt-4 text-zinc-400">这个页面不存在，可能已被移动或删除。</p>
-        <a
-            href={withBase('/')}
-            class="mt-8 inline-flex h-11 items-center rounded-full bg-accent-strong px-6 text-sm font-medium text-white transition hover:bg-accent"
-        >
+    <main class="mx-auto flex max-w-[1224px] flex-col items-start px-5 py-28 sm:px-8 md:py-36">
+        <p class="eyebrow">404 / NOT FOUND</p>
+        <h1 class="display mt-4 text-[clamp(40px,6vw,72px)] text-body">这个页面不在这里。</h1>
+        <p class="mt-5 max-w-[46ch] text-[15px] leading-[1.9] text-muted">
+            可能已被移动或删除，回到首页看看其他产品。
+        </p>
+        <a href={withBase('/')} class="btn-primary mt-8">
+            <i class="ph ph-arrow-left text-base" aria-hidden="true" />
             返回首页
         </a>
     </main>

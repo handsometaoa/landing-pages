@@ -25,8 +25,18 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const { name, tagline, description, version, platform, links, ogImage, navCtaLabel, sections } =
-    product.data;
+const {
+    name,
+    tagline,
+    description,
+    version,
+    platform,
+    links,
+    ogImage,
+    navCtaLabel,
+    sections,
+    theme,
+} = product.data;
 
 const jsonLd = {
     '@context': 'https://schema.org',
@@ -71,7 +81,7 @@ const allProducts = await getLiveProducts();
                 : undefined
         }
     />
-    <main>
+    <main style={`--product-accent: ${theme.accent}`}>
         {
             sections.map((section) =>
                 section.type === 'hero' ? (
@@ -85,7 +95,7 @@ const allProducts = await getLiveProducts();
                 ) : section.type === 'faq' ? (
                     <Faq section={section} />
                 ) : (
-                    <DownloadCta section={section} />
+                    <DownloadCta section={section} product={product} />
                 )
             )
         }

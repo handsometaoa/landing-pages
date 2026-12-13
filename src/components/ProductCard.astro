@@ -5,48 +5,253 @@ import { productImage, productPath } from '../lib/products';
 
 interface Props {
     product: CollectionEntry<'products'>;
+    /** featured：首页大卡片（封面 + 简介 + 操作）；compact：更多项目列表 */
+    variant?: 'featured' | 'compact';
 }
 
-const { product } = Astro.props;
-const { name, tagline, version, platform, icon } = product.data;
+const { product, variant = 'compact' } = Astro.props;
+const { name, tagline, description, version, platform, icon, cover, theme } = product.data;
+
+const hero = product.data.sections.find((s) => s.type === 'hero');
+const coverName = cover ?? (hero?.type === 'hero' ? hero.image : undefined);
+const coverImage = coverName ? productImage(product.id, coverName) : undefined;
+
+const meta = [...platform, version ? `v${version}` : null].filter(Boolean).join(' · ');
+const accent = theme.accent;
 ---
 
-<a
-    href={productPath(product.id)}
-    class="group flex items-center gap-5 rounded-2xl border border-line bg-surface-1 p-5 transition-colors hover:border-white/15 hover:bg-surface-2"
->
-    {
-        icon && (
-            <Image
-                src={productImage(product.id, icon)}
-                alt={`${name} 图标`}
-                widths={[56, 112]}
-                sizes="56px"
-                class="size-14 shrink-0 rounded-xl"
-                loading="lazy"
-            />
-        )
-    }
-    <div class="min-w-0 flex-1">
-        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <h3 class="text-lg font-semibold text-white">{name}</h3>
-            {version && <span class="font-mono text-xs text-zinc-500">{version}</span>}
-        </div>
-        <p class="mt-1 text-sm text-zinc-400">{tagline}</p>
-        {
-            platform.length > 0 && (
-                <div class="mt-3 flex flex-wrap gap-1.5">
-                    {platform.map((p) => (
-                        <span class="rounded-full border border-line px-2.5 py-0.5 text-xs text-zinc-400">
-                            {p}
-                        </span>
-                    ))}
+{
+    variant === 'featured' ? (
+        <a
+            href={productPath(product.id)}
+            class="featured-card group relative isolate flex min-h-[212px] flex-col overflow-hidden rounded-[24px] p-[22px] transition-[transform,background-color] duration-300 hover:-translate-y-1 sm:min-h-[220px]"
+            style={`--project-color: ${accent}`}
+        >
+            {coverImage && (
+                <Image
+                    src={coverImage}
+                    alt=""
+                    widths={[480, 720, 960, 1200]}
+                    sizes="(min-width: 768px) 573px, 100vw"
+                    class="featured-cover pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-[62%_center] transition-transform duration-700"
+                    loading="lazy"
+                />
+            )}
+
+            <div class="flex items-center gap-[11px]">
+                {icon && (
+                    <Image
+                        src={productImage(product.id, icon)}
+                        alt=""
+                        widths={[46, 92]}
+                        sizes="46px"
+                        class="size-[46px] shrink-0 rounded-[12px]"
+                        loading="lazy"
+                    />
+                )}
+                <div class="min-w-0">
+                    <h3 class="truncate font-sans text-[clamp(21px,2vw,26px)] font-bold leading-tight tracking-[-0.035em] text-body">
+                        {name}
+                    </h3>
+                    {meta && <p class="mt-0.5 truncate text-xs text-muted">{meta}</p>}
                 </div>
-            )
+            </div>
+
+            <p class="mt-3 line-clamp-2 max-w-[68%] text-sm leading-[1.65] text-muted">
+                {description}
+            </p>
+
+            <div class="mt-auto flex items-center gap-1.5 pt-4">
+                <span class="featured-action inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold text-body">
+                    查看详情
+                    <span aria-hidden="true">↗</span>
+                </span>
+            </div>
+        </a>
+    ) : (
+        <a
+            href={productPath(product.id)}
+            class="group flex items-start gap-4 rounded-[20px] bg-surface p-5 transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-elevated sm:items-center sm:p-6"
+        >
+            {icon && (
+                <Image
+                    src={productImage(product.id, icon)}
+                    alt=""
+                    widths={[44, 88]}
+                    sizes="44px"
+                    class="size-11 shrink-0 rounded-xl"
+                    loading="lazy"
+                />
+            )}
+            <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline gap-x-2">
+                    <h3 class="text-[17px] font-semibold tracking-tight text-body">{name}</h3>
+                    {version && (
+                        <span class="font-mono text-[10px] text-faint">v{version}</span>
+                    )}
+                </div>
+                <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{tagline}</p>
+                {platform.length > 0 && (
+                    <p class="mt-2 font-mono text-[10px] tracking-[0.08em] text-faint">
+                        {platform.join(' / ')}
+                    </p>
+                )}
+            </div>
+            <i
+                class="ph ph-arrow-up-right mt-0.5 shrink-0 text-lg text-faint transition group-hover:text-body"
+                aria-hidden="true"
+            />
+        </a>
+    )
+}
+
+<style>
+    .featured-card {
+        --card-bg: color-mix(in srgb, var(--project-color) 12%, var(--color-surface));
+        background-color: var(--card-bg);
+    }
+
+    /* 把产品色压进封面，亮屏截图也能和卡片底色融在一起 */
+    .featured-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            linear-gradient(
+                90deg,
+                color-mix(in srgb, var(--project-color) 18%, transparent) 0%,
+                color-mix(in srgb, var(--project-color) 6%, transparent) 55%,
+                transparent 85%
+            ),
+            linear-gradient(0deg, var(--color-veil), transparent 50%);
+    }
+
+    .featured-card:hover {
+        --card-bg: color-mix(in srgb, var(--project-color) 16%, var(--color-surface));
+    }
+
+    /* 浅色卡片：白色底 + 细边框 + 左侧不透明确保文字干净 */
+    :global([data-theme='light']) .featured-card {
+        --card-bg: color-mix(in srgb, var(--project-color) 10%, #ffffff);
+        border: 1px solid color-mix(in srgb, var(--project-color) 20%, var(--color-line));
+        box-shadow: 0 24px 60px -38px rgb(0 0 0 / 0.4);
+    }
+
+    :global([data-theme='light']) .featured-card:hover {
+        --card-bg: color-mix(in srgb, var(--project-color) 13%, #ffffff);
+    }
+
+    :global([data-theme='light']) .featured-card::before {
+        background: linear-gradient(
+            90deg,
+            var(--card-bg) 0%,
+            var(--card-bg) 50%,
+            color-mix(in srgb, var(--card-bg) 85%, transparent) 66%,
+            color-mix(in srgb, var(--card-bg) 35%, transparent) 82%,
+            transparent 96%
+        );
+    }
+
+    .featured-cover {
+        opacity: 0.9;
+        filter: brightness(0.84) saturate(0.94);
+        /* 截图右侧常带滚动条白边，稍微放大把边缘裁出卡片 */
+        transform: scale(1.06);
+        transform-origin: center;
+        mask-image: linear-gradient(
+            to right,
+            transparent 36%,
+            rgb(0 0 0 / 0.1) 62%,
+            rgb(0 0 0 / 0.55) 80%,
+            #000 98%
+        );
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 36%,
+            rgb(0 0 0 / 0.1) 62%,
+            rgb(0 0 0 / 0.55) 80%,
+            #000 98%
+        );
+    }
+
+    .featured-card:hover .featured-cover {
+        transform: scale(1.08);
+    }
+
+    .featured-action {
+        background-color: color-mix(in srgb, var(--project-color) 26%, var(--color-raised));
+    }
+
+    /* 浅色卡片上文字是深色，封面再往右收一点，避免压字 */
+    :global([data-theme='light']) .featured-cover {
+        opacity: 0.92;
+        filter: brightness(0.98) saturate(0.95);
+        mask-image: linear-gradient(
+            to right,
+            transparent 46%,
+            rgb(0 0 0 / 0.08) 66%,
+            rgb(0 0 0 / 0.4) 82%,
+            #000 100%
+        );
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 46%,
+            rgb(0 0 0 / 0.08) 66%,
+            rgb(0 0 0 / 0.4) 82%,
+            #000 100%
+        );
+    }
+
+    /* 窄屏文字占比更大，把封面再往右收一点 */
+    @media (max-width: 640px) {
+        .featured-cover {
+            opacity: 0.85;
+            filter: brightness(0.8) saturate(0.94);
+            mask-image: linear-gradient(
+                to right,
+                transparent 50%,
+                rgb(0 0 0 / 0.08) 72%,
+                rgb(0 0 0 / 0.45) 87%,
+                #000 100%
+            );
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent 50%,
+                rgb(0 0 0 / 0.08) 72%,
+                rgb(0 0 0 / 0.45) 87%,
+                #000 100%
+            );
         }
-    </div>
-    <i
-        class="ph ph-arrow-right shrink-0 text-zinc-600 transition group-hover:translate-x-0.5 group-hover:text-zinc-300"
-        aria-hidden="true"
-    />
-</a>
+
+        :global([data-theme='light']) .featured-cover {
+            opacity: 0.88;
+            mask-image: linear-gradient(
+                to right,
+                transparent 56%,
+                rgb(0 0 0 / 0.06) 74%,
+                rgb(0 0 0 / 0.35) 88%,
+                #000 100%
+            );
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent 56%,
+                rgb(0 0 0 / 0.06) 74%,
+                rgb(0 0 0 / 0.35) 88%,
+                #000 100%
+            );
+        }
+
+        :global([data-theme='light']) .featured-card::before {
+            background: linear-gradient(
+                90deg,
+                var(--card-bg) 0%,
+                var(--card-bg) 56%,
+                color-mix(in srgb, var(--card-bg) 78%, transparent) 68%,
+                color-mix(in srgb, var(--card-bg) 30%, transparent) 84%,
+                transparent 98%
+            );
+        }
+    }
+</style>
