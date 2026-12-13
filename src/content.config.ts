@@ -2,11 +2,13 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 /**
- * 产品集合 schema
+ * 内容集合 schema
  *
- * 新增一个产品 = 新增一个 src/content/products/<slug>.mdx + src/assets/products/<slug>/ 素材目录。
+ * products：新增一个产品 = 新增一个 src/content/products/<slug>.mdx + src/assets/products/<slug>/ 素材目录。
  * sections 是有序的区块列表，每个区块用 type 区分，页面按顺序渲染对应组件。
  * 需要新区块类型时：在这里加一个 union 成员，再在 src/components/sections/ 加同名组件，页面渲染器里注册即可。
+ *
+ * essays：新增一篇随笔 = 新增一个 src/content/essays/<slug>.mdx，正文直接写 Markdown / MDX。
  */
 
 const cta = z.object({
@@ -130,4 +132,20 @@ const products = defineCollection({
     }),
 });
 
-export const collections = { products };
+const essays = defineCollection({
+    loader: glob({ pattern: '*.{md,mdx}', base: './src/content/essays' }),
+    schema: z.object({
+        title: z.string(),
+        /** 列表页摘要，也用于 <meta description> */
+        description: z.string(),
+        /** 发布日期，列表按它倒序 */
+        date: z.coerce.date(),
+        /** 可选：最后更新时间，显示在详情页 */
+        updated: z.coerce.date().optional(),
+        tags: z.array(z.string()).default([]),
+        /** 草稿不参与列表与构建 */
+        draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { products, essays };

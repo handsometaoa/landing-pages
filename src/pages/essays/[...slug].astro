@@ -1,0 +1,116 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { essayMinutes, formatEssayDate, getEssays, type Essay } from '../../lib/essays';
+import { getLiveProducts } from '../../lib/products';
+import { site, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+    const essays = await getEssays();
+    return essays.map((essay) => ({
+        params: { slug: essay.id },
+        props: { essay },
+    }));
+}
+
+interface Props {
+    essay: Essay;
+}
+
+const { essay } = Astro.props;
+const { title, description, date, updated, tags } = essay.data;
+const { Content } = await render(essay);
+const minutes = essayMinutes(essay.body);
+const products = await getLiveProducts();
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: date.toISOString(),
+    ...(updated ? { dateModified: updated.toISOString() } : {}),
+    author: { '@type': 'Person', name: site.name },
+    publisher: { '@type': 'Person', name: site.name },
+    mainEntityOfPage: new URL(withBase(`/essays/${essay.id}/`), Astro.site).href,
+};
+---
+
+<BaseLayout
+    title={`${title} · ${site.name}`}
+    description={description}
+    pathname={`/essays/${essay.id}/`}
+    jsonLd={jsonLd}
+>
+    <SiteNav mode="site" active="essays" />
+    <main class="mx-auto max-w-[760px] px-5 pt-10 pb-24 sm:px-8 md:pt-16">
+        <a
+            href={withBase('/essays/')}
+            class="inline-flex items-center gap-1.5 rounded-full py-2 pr-2 text-[13px] text-muted transition-colors hover:text-body"
+        >
+            <i class="ph ph-arrow-left text-sm" aria-hidden="true" />
+            全部随笔
+        </a>
+
+        <article>
+            <header class="mt-6 border-b border-line pb-10">
+                <div
+                    class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.08em] text-faint"
+                >
+                    <time datetime={date.toISOString()}>{formatEssayDate(date)}</time>
+                    <span aria-hidden="true">/</span>
+                    <span>约 {minutes} 分钟</span>
+                    {
+                        updated && (
+                            <>
+                                <span aria-hidden="true">/</span>
+                                <span>更新于 {formatEssayDate(updated)}</span>
+                            </>
+                        )
+                    }
+                </div>
+
+                <h1 class="display mt-5 text-[clamp(32px,4.6vw,52px)] text-body">{title}</h1>
+                <p class="mt-4 max-w-[58ch] text-[15px] leading-[1.9] text-muted sm:text-base">
+                    {description}
+                </p>
+
+                {
+                    tags.length > 0 && (
+                        <div class="mt-5 flex flex-wrap gap-1.5">
+                            {tags.map((tag) => (
+                                <span class="rounded-full bg-elevated px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-faint">
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    )
+                }
+            </header>
+
+            <div class="essay-body mt-10">
+                <Content />
+            </div>
+        </article>
+
+        <footer class="mt-16 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <a
+                href={withBase('/essays/')}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-body"
+            >
+                <i class="ph ph-arrow-left text-sm" aria-hidden="true" />
+                返回随笔列表
+            </a>
+            <a
+                href={withBase('/')}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-body"
+            >
+                看看产品集合
+                <i class="ph ph-arrow-up-right text-sm" aria-hidden="true" />
+            </a>
+        </footer>
+    </main>
+    <SiteFooter products={products} />
+</BaseLayout>

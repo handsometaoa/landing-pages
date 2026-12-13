@@ -18,13 +18,14 @@
     <a href="#当前收录">当前收录</a> ·
     <a href="#本地开发">本地开发</a> ·
     <a href="#新增一个产品">新增产品</a> ·
+    <a href="#新增一篇随笔">新增随笔</a> ·
     <a href="#视觉系统">视觉系统</a> ·
     <a href="#部署">部署</a>
   </p>
 
 </div>
 
-首页是产品列表，每个产品一个独立落地页（`/p/<slug>/`）。技术栈：Astro 5 + Tailwind CSS 4 + MDX 内容集合；构建产物为纯静态页面，没有前端框架运行时，只有主题切换与滚动显现等少量轻量脚本。
+首页是产品列表，每个产品一个独立落地页（`/p/<slug>/`）；随笔在 `/essays/`，每篇一个独立页面。技术栈：Astro 5 + Tailwind CSS 4 + MDX 内容集合；构建产物为纯静态页面，没有前端框架运行时，只有主题切换与滚动显现等少量轻量脚本。
 
 线上地址：<https://handsometaoa.github.io/landing-pages/>
 
@@ -56,11 +57,17 @@ src/
 │   ├── sections/              # hero / showcase / features / details / faq / download
 │   ├── ProductCard.astro      # 首页大卡片与紧凑列表
 │   └── SiteNav.astro          # 站点导航与主题切换
-├── content/products/*.mdx     # 每个产品一份内容文件
+├── content/
+│   ├── products/*.mdx         # 每个产品一份内容文件
+│   └── essays/*.mdx           # 每篇随笔一份内容文件
 ├── layouts/BaseLayout.astro   # head、SEO、主题与滚动显现
-├── lib/                       # 站点配置、产品查询与图片注册
-├── pages/index.astro          # 首页产品列表
-└── pages/p/[slug].astro       # 产品页路由
+├── lib/                       # 站点配置、产品/随笔查询与图片注册
+├── pages/
+│   ├── index.astro            # 首页产品列表
+│   ├── p/[slug].astro         # 产品页路由
+│   └── essays/
+│       ├── index.astro        # 随笔列表页
+│       └── [...slug].astro    # 随笔详情页路由
 public/
 └── products/<slug>/           # og:image 等原样发布的资源
 ```
@@ -90,6 +97,18 @@ npm run preview    # 预览构建产物
 3. `npm run dev` 查看效果，首页卡片自动出现，落地页路由 `/p/<slug>/` 自动生成；提交前跑一次 `npm run build` 校验 schema 与素材。
 
 **验收标准：新增产品不改动任何路由和组件代码，只新增内容文件与素材。**
+
+## 新增一篇随笔
+
+1. 在 `src/content/essays/` 下新建 `<slug>.mdx`，文件名即 URL：`hello.mdx` → `/essays/hello/`。
+2. 填写 frontmatter：
+   - `title` / `description`：标题与列表页摘要（`description` 也用于 SEO）
+   - `date`：发布日期，列表按它倒序并按年份分组
+   - `tags`：可选标签；`updated`：可选更新时间
+   - `draft`：设为 `true` 时不上线
+3. 正文直接用 Markdown / MDX 写，列表页与详情页自动生成，不需要改路由或组件。
+
+**验收标准：新增随笔只新增内容文件，不改动代码。**
 
 ## 区块类型（sections）
 
@@ -143,5 +162,5 @@ npm run preview    # 预览构建产物
 - 默认跟随系统深浅色，并支持手动切换；`theme.surface: light` 字段仍保留为「产品级明暗主题」的扩展位，暂未接入。
 - 每个产品的 `theme.accent` 会下发为 `--product-accent`：用于首页卡片底色、产品页首屏光晕与字标、功能图标与高亮格子；全局主按钮的 `--color-accent` 会随深浅色模式切换（深色浅蓝、浅色饱和蓝）。
 - 产品页首屏拼贴默认用目录下前 3 张图（hero 优先、icon 排除）；截图过密或风格不统一时，可删减素材文件来控制拼贴。
-- 中文人名、品牌与文案直接写在 MDX 里；长文可写在 MDX 正文（当前模板未渲染正文，需要时在页面尾部补一个渲染出口）。
+- 中文人名、品牌与文案直接写在 MDX 里；产品页模板暂不渲染 MDX 正文，随笔正文会按 `.essay-body` 的排版样式正常渲染。
 - 图标只用 Phosphor（`@phosphor-icons/web`），名称查 https://phosphoricons.com 。

@@ -11,9 +11,17 @@ interface Props {
     productName?: string;
     anchors?: AnchorItem[];
     download?: { label: string; href: string; external?: boolean };
+    /** 站内模式下高亮的分区：产品 / 随笔 */
+    active?: 'products' | 'essays';
 }
 
-const { mode, productName, anchors = [], download } = Astro.props;
+const { mode, productName, anchors = [], download, active } = Astro.props;
+
+/** 产品 / 随笔两个分区链接，窄屏收紧内边距以放下更多导航项 */
+const sectionLink = (isActive: boolean) =>
+    `inline-flex shrink-0 items-center rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:py-2 sm:text-[13px] ${
+        isActive ? 'bg-raised text-body' : 'text-muted hover:bg-elevated hover:text-body'
+    }`;
 ---
 
 <header
@@ -99,13 +107,22 @@ const { mode, productName, anchors = [], download } = Astro.props;
             }
             {
                 mode === 'site' && (
-                    <a
-                        href={withBase('/')}
-                        aria-current="page"
-                        class="rounded-full bg-raised px-4 py-2 text-[13px] font-semibold text-body"
-                    >
-                        产品
-                    </a>
+                    <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                        <a
+                            href={withBase('/')}
+                            aria-current={active === 'products' ? 'page' : undefined}
+                            class={sectionLink(active === 'products')}
+                        >
+                            产品
+                        </a>
+                        <a
+                            href={withBase('/essays/')}
+                            aria-current={active === 'essays' ? 'page' : undefined}
+                            class={sectionLink(active === 'essays')}
+                        >
+                            随笔
+                        </a>
+                    </div>
                 )
             }
             {
@@ -115,7 +132,7 @@ const { mode, productName, anchors = [], download } = Astro.props;
                         target="_blank"
                         rel="noopener"
                         aria-label="GitHub"
-                        class="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-elevated hover:text-body"
+                        class="hidden size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-elevated hover:text-body sm:inline-flex"
                     >
                         <i class="ph ph-github-logo text-xl" aria-hidden="true" />
                     </a>
