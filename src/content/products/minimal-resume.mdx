@@ -1,7 +1,7 @@
 ---
 name: 极简历
-tagline: 可视化多页简历制作
-description: 极简历是在线多页简历制作工具：模板卡片直选、可视化工作台与 A4 真实尺寸多页排版，浏览器打印或导出 PDF，支持深浅界面外观，数据保存在本地浏览器。
+tagline: 本地优先的多简历工作台
+description: 极简历是本地优先的在线简历工具：独立简历库管理多份简历，编辑自动保存，A4 真实尺寸多页预览，一键导出 PDF，支持中英双语与浅色 / 深色外观，数据只保存在浏览器本地。
 status: live
 order: 1
 platform:
@@ -19,8 +19,8 @@ icon: icon.png
 ogImage: og.jpg
 sections:
     - type: hero
-      headline: 做一份极简的多页简历
-      sub: 在线简历制作工具：模板卡片直选、可视化工作台与 A4 多页排版，浏览器打印或导出 PDF，数据保存在本地。
+      headline: 精简有力，简历好看更耐看
+      sub: 本地优先的简历制作工具：「我的简历」库管理多份简历，编辑自动保存，A4 真实尺寸实时预览，一键导出 PDF，数据只留在浏览器。
       primaryCta:
           label: 立即在线使用
           href: https://handsometaoa.github.io/minimal-resume/
@@ -33,79 +33,81 @@ sections:
       image: hero.png
 
     - type: showcase
-      title: 多套模板，选一个就开始
-      caption: 首页模板卡片直选，点击即带模板进入工作台；模板只是起点，主题色、密度、行距与头像样式都能继续微调。
+      title: 我的简历，都收在一个库里
+      caption: 首页只做产品介绍，简历管理独立成库：多份简历各自保存内容、风格与模块顺序，支持重命名、复制与删除，按最近编辑排序，整库还能导出 / 导入 JSON 备份。
       image: showcase.png
-      alt: 极简历首页的模板直选区
+      alt: 极简历的「我的简历」库
 
     - type: features
-      title: 编辑能力都长在工作台上
+      title: 从新建到导出，都在一个工作台里
       items:
+          - icon: folders
+            title: 多份简历库
+            desc: 新建时可选空白或示例内容；重命名、复制、删除，按最近编辑排序，每份简历独立保存内容、风格与模块顺序。
+          - icon: floppy-disk
+            title: 自动保存
+            desc: 每次修改自动写入浏览器，顶栏实时显示保存状态，关掉页面再回来内容还在。
+          - icon: sliders-horizontal
+            title: 版式微调
+            desc: 工作台顶栏集中调节风格模板、主题色、姓名字号、正文字号与行距、页边距、模块间距、基本信息对齐与头像样式。
+          - icon: markdown-logo
+            title: Markdown 增强编辑
+            desc: 工具栏支持标题、粗体、斜体、列表、缩进层级、链接与清除格式，边写边预览；列表内按 Tab 调整层级。
           - icon: translate
             title: 中英双语
-            desc: 中文 / 英文一键切换，同一套工作台完成两种语言的简历。
-          - icon: layout-template
-            title: 模板卡片直选
-            desc: 六套主题风格在首页直接点选，进入工作台后仍可微调颜色、密度、行距与头像样式。
-          - icon: pencil-simple-line
-            title: 可视化工作台
-            desc: 模块展开折叠、显示隐藏、顺序调整，内置模块之外还能添加自定义模块；编辑与预览双向联动定位。
-          - icon: moon-stars
-            title: 深浅外观
-            desc: 界面支持浅色、深色、跟随系统三种模式，简历纸面样式独立于界面，深色下依然保持纸白。
-          - icon: markdown-logo
-            title: Markdown 长文本
-            desc: 简介、职责描述支持 Markdown，标题、列表、粗体、斜体、链接与换行自动套用排版。
+            desc: 界面与简历纸面文案支持中文 / 英文切换，同一套工作台完成两种语言的简历。
           - icon: printer
             title: 多页预览与导出
-            desc: A4 真实尺寸自动分页，跨页自动补齐模块栏与经历标题；导出 PDF 自动处理背景色块，免手动勾选。
+            desc: A4 真实尺寸自动分页，跨页保留模块栏与经历标题，列表续页不丢内容；导出 PDF 自动处理背景色块。
             tint: true
 
     - type: details
-      title: 数据与输出
+      title: 简历库、编辑与输出
       groups:
+          - heading: 简历库
+            items:
+                - label: 新建
+                  value: 空白 / 示例内容
+                - label: 管理
+                  value: 重命名、复制、删除
+                - label: 排序
+                  value: 按最近编辑
           - heading: 编辑与预览
             items:
+                - label: 风格
+                  value: 六套模板 + 版式微调
                 - label: 预览
                   value: A4 真实尺寸多页
-                - label: 联动
-                  value: 编辑预览双向定位
-                - label: 微调
-                  value: 颜色、密度、行距、头像
-          - heading: 数据与隐私
+                - label: 外观
+                  value: 浅色 / 深色 / 跟随系统
+          - heading: 数据与输出
             items:
                 - label: 存储
-                  value: 浏览器本地持久化
-                - label: 网络
-                  value: 静态页面，无后端
-                - label: 纸面
-                  value: 深色模式保持纸白
-          - heading: 输出
-            items:
+                  value: 浏览器本地自动保存
+                - label: 备份
+                  value: 整库 JSON 导入 / 导出
                 - label: 导出
                   value: 浏览器打印 / PDF
-                - label: 跨页
-                  value: 自动补齐模块栏与标题
-                - label: 提醒
-                  value: 打印设置弹窗指引
 
     - type: faq
       title: 常见问题
       items:
           - q: 简历数据保存在哪里？
-            a: 数据保存在浏览器本地，刷新或再次打开都还在，不会上传到任何服务器。更换浏览器或清理缓存前，先导出 PDF 留一份备份。
-          - q: 支持英文简历吗？
-            a: 支持中文 / 英文切换，同一套工作台和模板都能用于两种语言。
+            a: 保存在当前浏览器本地，编辑会自动写入，不会上传到任何服务器。换设备或清理浏览器缓存前，先在「我的简历」页导出整库 JSON 备份。
+          - q: 可以保存多份简历吗？
+            a: 可以。「我的简历」是独立的简历库，支持新建、重命名、复制与删除，按最近编辑排序，每份简历独立保存内容、风格与模块顺序。
+          - q: 如何把简历迁移到新电脑？
+            a: 在「我的简历」页点「导出备份」得到整库 JSON，在新设备打开后点「导入备份」。导入会把简历追加到现有库中，不会覆盖已有内容。
           - q: 如何导出 PDF？
-            a: 在工作台右上角点「导出 PDF」，按弹窗提醒设置打印选项（勾选背景图形、边距选「无」）即可。多页排版与页码已自动排好，无需手动调整。
+            a: 在工作台右上角点「导出 PDF」，按弹窗提醒设置打印选项（勾选背景图形、边距选「无」、缩放保持默认）即可。多页排版与分页已自动排好。
           - q: 深色模式会改变简历的颜色吗？
-            a: 不会。界面支持浅色、深色、跟随系统切换，简历纸面样式独立于界面外观，始终按纸白效果排版与打印。
+            a: 不会。界面支持浅色、深色、跟随系统三种外观，简历纸面样式独立于界面，始终按纸白效果排版与打印。
           - q: 可以商用或二次分发吗？
             a: 不可以。项目以 UNLICENSED 方式发布，仅授权个人学习、研究与内部参考，商用、二次分发与修改后再发布均被禁止，详见仓库 LICENSE.md。
 
     - type: download
       title: 现在就写一份简历
-      sub: 纯静态网页应用，无需注册登录。
+      sub: 纯静态网页应用，无需注册登录，数据只保存在本地。
       primaryCta:
           label: 立即在线使用
           href: https://handsometaoa.github.io/minimal-resume/
@@ -116,7 +118,9 @@ sections:
           href: https://github.com/handsometaoa/minimal-resume
           external: true
       notes:
-          - 数据保存在浏览器本地，不上传服务器。
+          - 数据保存在浏览器本地，编辑自动保存，不上传服务器。
+          - 换设备或清理缓存前，先在「我的简历」页导出整库 JSON 备份。
+          - 浏览器存储空间有限，含大头像的多份简历可能触达上限；上传头像会自动压缩。
           - 在微信等内嵌浏览器里导出可能空白，复制链接到系统浏览器打开即可。
           - 仅授权个人学习、研究与内部参考使用，商用与再分发需另行授权。
 ---
